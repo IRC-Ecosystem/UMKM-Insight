@@ -36,6 +36,12 @@ final class SubscriptionController
         $data['activePage'] = 'langganan';
         $data['pageTitle'] = 'Pembayaran SmartBank';
 
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($post['pay_smartbank_otp'])) {
+            $otpCode = (string) ($post['otp_code'] ?? '');
+            $phone = (string) ($post['smartbank_phone'] ?? '');
+            return array_merge($data, $this->service->smartbankInstantOtpPayment($userId, $otpCode, $phone));
+        }
+
         if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($post['pay_smartbank'])) {
             return array_merge($data, $this->service->smartbankCheckout($userId));
         }
