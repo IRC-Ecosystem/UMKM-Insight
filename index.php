@@ -32,13 +32,12 @@
         .hero p{font-size:1.125rem;color:rgba(255,255,255,0.7);max-width:600px;margin:0 auto 36px;line-height:1.7;}
         .hero-cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
         .hero-cta .btn-primary{padding:14px 32px;font-size:1rem;box-shadow:0 4px 20px rgba(13,148,136,0.4);}
-        .hero-cta .btn-outline{padding:14px 32px;font-size:1rem;color:white;border-color:rgba(255,255,255,0.3);}
-        .hero-cta .btn-outline:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.5);}
+        .hero-cta .btn-outline{padding:14px 32px;font-size:1rem;color:#ffffff!important;background:rgba(255,255,255,0.12)!important;border:1px solid rgba(255,255,255,0.35)!important;backdrop-filter:blur(8px);}
+        .hero-cta .btn-outline:hover{background:rgba(255,255,255,0.25)!important;border-color:rgba(255,255,255,0.7)!important;color:#ffffff!important;}
         .hero-stats{display:flex;gap:40px;justify-content:center;margin-top:60px;}
         .hero-stats .stat{text-align:center;}
         .hero-stats .stat-value{font-size:2rem;font-weight:800;color:white;}
         .hero-stats .stat-label{font-size:.8125rem;color:rgba(255,255,255,0.5);margin-top:4px;}
-
         .section{padding:80px 24px;max-width:1200px;margin:0 auto;}
         .section-header{text-align:center;margin-bottom:56px;}
         .section-header h2{font-size:2rem;font-weight:800;color:var(--text-primary);letter-spacing:-0.02em;margin-bottom:12px;}

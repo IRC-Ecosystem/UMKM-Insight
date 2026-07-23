@@ -1,81 +1,81 @@
-# UMKM Insight
+# 📊 UMKM Insight — Business Intelligence & Analytics
 
-UMKM Insight adalah aplikasi analitik bisnis UMKM untuk laporan penjualan, arus kas, performa produk, pengaduan, langganan, operator, admin, dan integrasi API. Runtime aktif sekarang kembali memakai legacy stack:
+UMKM Insight adalah platform analitik bisnis dan wawasan cerdas (*business intelligence*) untuk pemilik UMKM. Platform ini mengolah data transaksi penjualan, arus kas, dan performa produk secara real-time dari SmartBank dan aplikasi ekosistem lainnya.
 
-- PHP 8.2 Apache
-- PHP native dengan struktur app/core/controller/service/repository
-- MySQL
-- HTML/CSS/JS legacy
-- Docker
+---
 
-## URL Docker
+## ⚡ Fitur Otomatisasi Ekosistem (Background Auto-Sync)
 
-Dari root folder `Microservice RPL II`:
+- **Sinkronisasi Real-Time**: Menerima data transaksi penjualan dari SmartBank dan Gateway API Integrator secara otomatis di balik layar.
+- **Auto-Create Guest User**: Jika transaksi dikirim oleh akun/pengguna eksternal yang belum terdaftar di UMKM Insight, sistem secara otomatis membuatkan profil guest user (`ext_<source>_<user_id>`) tanpa menolak transaksi (mencegah error 404).
+- **Update Grafik Real-Time**: Laporan Penjualan, Arus Kas, dan Performa Produk (*Top Selling Products*) langsung diperbarui saat transaksi baru masuk.
+
+---
+
+## 🌐 URL Akses (Docker)
+
+Dari root directory `Ecosystem RPL II`:
 
 ```powershell
-Copy-Item .env.example .env
 docker compose up --build -d
 ```
 
-URL:
+- **Landing Page & Dashboard**: `http://localhost:3006`
+- **Integrasi Gateway UI**: `http://localhost:3006/api-integrator.php`
+- **API Endpoint**: `http://localhost:4006`
+- **MySQL Database**: `localhost:3316` (Database: `umkm_insight`)
 
-- UI/Dashboard: `http://localhost:3006`
-- API: `http://localhost:4006`
-- MySQL host: `localhost:3316`
+---
 
-Catatan: port `3006` dan `4006` diarahkan ke service PHP yang sama. Ini sengaja dibuat agar pembagian port tetap mengikuti `Setting PORT.txt`, walaupun UI legacy disajikan oleh Apache.
+## 👤 Akun Default untuk Login
 
-## Setup Manual
+| Role | Username | Password | Keterangan |
+|---|---|---|---|
+| **Client / UMKM** | `budi` | `password123` | Akun demo pemilik UMKM |
+| **Client Demo** | `client_demo` | `password` | Akun demo client |
+| **Operator** | `op_jaya` | `password` | Dashboard operator sistem |
+| **Admin** | `admin_super` | `password` | Dashboard administrator |
 
-1. Buat database `umkm_insight`.
-2. Import SQL berurutan:
-   - `dokumentasi/database.sql`
-   - `dokumentasi/database_patch.sql`
-   - `dokumentasi/database_patch_2.sql`
-3. Copy `.env.example` menjadi `.env`.
-4. Sesuaikan `DB_HOST`, `DB_NAME`, `DB_USER`, dan `DB_PASSWORD`.
-5. Jalankan lewat Apache/PHP server dengan document root ke folder `UMKM-Insight`.
+---
 
-## Akun Internal Bootstrap
+## 🔌 Endpoint API Integrasi
 
-Password default: `password`.
-
-| Role | Username |
-|---|---|
-| Client | `client_demo` |
-| Operator | `op_jaya` |
-| Admin | `admin_super` |
-
-## Endpoint Integrasi
-
-| Method | Endpoint | Fungsi |
+| Method | Endpoint | Deskripsi & Fungsi |
 |---|---|---|
-| `GET` | `/api/health.php` | Cek status service dan database |
-| `POST` | `/api/transactions.php` | Terima transaksi dari SmartBank, WarungPOS, atau service lain |
-| `GET` | `/api/transactions.php?user_id=...` | Ambil transaksi user |
-| `POST` | `/api/market_trends.php` | Terima tren pasar dari marketplace |
-| `GET` | `/api/sync_data.php` | Pull data dari URL eksternal jika env URL diisi |
-| `POST` | `/insight/data_transaksi` | Endpoint ringkasan data untuk API-Integrator |
+| `GET` | `/api/health.php` | Cek status kesehatan service & koneksi database |
+| `POST` | `/api/transactions.php` | **Penerima Transaksi Utama**: Menerima & mencatat transaksi otomatis dari SmartBank / Gateway |
+| `GET` | `/api/transactions.php?user_id=...` | Membaca daftar riwayat transaksi pengguna |
+| `POST` | `/api/market_trends.php` | Menerima data tren pasar dari Marketplace |
+| `GET` | `/api/sync_data.php` | Pull data dari service eksternal jika dikonfigurasi |
 
-Jika `UMKM_API_KEY` diisi, endpoint integrasi wajib memakai header:
-
+*Header API Key (jika `UMKM_API_KEY` di-set):*
 ```http
 X-API-Key: nilai-api-key
 ```
 
-## Struktur Folder
+---
+
+## 🛠️ Setup Manual (Non-Docker)
+
+1. Buat database `umkm_insight` di MySQL lokal.
+2. Import file database secara berurutan:
+   - `dokumentasi/database.sql`
+   - `dokumentasi/database_patch.sql`
+   - `dokumentasi/database_patch_2.sql`
+3. Salin `.env.example` menjadi `.env` dan sesuaikan kredensial database.
+4. Jalankan via server Apache/PHP (PHP 8.2) dengan document root ke folder `UMKM-Insight`.
+
+---
+
+## 📁 Struktur Folder Project
 
 ```text
 UMKM-Insight/
-|-- api/              # Endpoint JSON integrasi
-|-- app/              # Core, controller, service, repository
-|-- assets/           # CSS, JS, image
-|-- config/           # Konfigurasi database
-|-- includes/         # Layout/header/sidebar/topbar
-|-- insight/          # Endpoint insight compatibility
-|-- *.php             # Halaman UI legacy aktif
-|-- dokumentasi/      # SQL dan catatan teknis
-|-- _archive/         # Prototype lama/scratch
+├── api/              # Endpoint JSON API integrasi otomatis (/transactions.php, /health.php)
+├── app/              # Core logic, controller, service, repository PHP
+├── assets/           # CSS, JavaScript, dan visual assets
+├── config/           # Konfigurasi database PDO & MySQL
+├── includes/         # Header, sidebar, topbar, dan footer layout
+├── *.php             # Halaman utama UI (dashboard.php, laporan-penjualan.php, api-integrator.php)
+└── dokumentasi/      # SQL schema, patch, dan catatan teknis
 ```
-
-Kontrak integrasi lintas service ada di root repo: `INTEGRATION-API.md`.
