@@ -106,7 +106,7 @@ include 'includes/sidebar.php';
                 </div>
 
                 <div class="flex flex-col gap-2 relative z-10 mt-auto">
-                    <a href="api-integrator.php" class="btn bg-brand-600 text-white hover:bg-brand-700 shadow-md transition-all btn-full"><i class="ph-fill ph-plugs-connected"></i> Buka Integrasi Gateway</a>
+                    <a href="api-integrator.php" data-tooltip="Kelola konfigurasi API SmartBank dan WarungPos" class="btn bg-brand-600 text-white hover:bg-brand-700 shadow-md transition-all btn-full"><i class="ph-fill ph-plugs-connected"></i> Buka Integrasi Gateway</a>
                 </div>
             </div>
         </div>
@@ -114,7 +114,7 @@ include 'includes/sidebar.php';
         <!-- Vivid KPI Grid -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
             <!-- PENDAPATAN -->
-            <div class="card animate-pop-in stagger-3 p-6 bg-gradient-to-br from-emerald-400 to-teal-600 text-white border-0 shadow-lg shadow-emerald-500/20 relative overflow-hidden group hover:-translate-y-2 transition-all duration-300">
+            <div class="card animate-pop-in stagger-3 p-6 bg-gradient-to-br from-emerald-400 to-teal-600 text-white border-0 shadow-lg shadow-emerald-500/20 relative overflow-hidden group hover:-translate-y-2 transition-all duration-300" data-tooltip="Total semua pemasukan bisnis yang tercatat dari SmartBank & transaksi">
                 <div class="absolute -right-10 -bottom-10 w-32 h-32 bg-white/10 rounded-full mix-blend-overlay group-hover:scale-150 transition-transform duration-500 ease-out"></div>
                 <div class="flex justify-between items-center mb-4 relative z-10">
                     <span class="text-xs font-bold text-white/80 uppercase tracking-widest">Pendapatan</span>
@@ -125,7 +125,7 @@ include 'includes/sidebar.php';
             </div>
             
             <!-- PENGELUARAN -->
-            <div class="card animate-pop-in stagger-4 p-6 bg-gradient-to-br from-rose-400 to-pink-600 text-white border-0 shadow-lg shadow-rose-500/20 relative overflow-hidden group hover:-translate-y-2 transition-all duration-300">
+            <div class="card animate-pop-in stagger-4 p-6 bg-gradient-to-br from-rose-400 to-pink-600 text-white border-0 shadow-lg shadow-rose-500/20 relative overflow-hidden group hover:-translate-y-2 transition-all duration-300" data-tooltip="Total pengeluaran operasional bulan berjalan dari kas bisnis">
                 <div class="absolute -right-10 -bottom-10 w-32 h-32 bg-white/10 rounded-full mix-blend-overlay group-hover:scale-150 transition-transform duration-500 ease-out"></div>
                 <div class="flex justify-between items-center mb-4 relative z-10">
                     <span class="text-xs font-bold text-white/80 uppercase tracking-widest">Pengeluaran</span>
@@ -136,7 +136,7 @@ include 'includes/sidebar.php';
             </div>
             
             <!-- LABA BERSIH -->
-            <div class="card animate-pop-in stagger-5 p-6 bg-gradient-to-br from-indigo-500 to-purple-600 text-white border-0 shadow-lg shadow-indigo-500/20 relative overflow-hidden group hover:-translate-y-2 transition-all duration-300">
+            <div class="card animate-pop-in stagger-5 p-6 bg-gradient-to-br from-indigo-500 to-purple-600 text-white border-0 shadow-lg shadow-indigo-500/20 relative overflow-hidden group hover:-translate-y-2 transition-all duration-300" data-tooltip="Selisih pendapatan dikurangi pengeluaran — estimasi keuntungan bersih">
                 <div class="absolute -right-10 -bottom-10 w-32 h-32 bg-white/10 rounded-full mix-blend-overlay group-hover:scale-150 transition-transform duration-500 ease-out"></div>
                 <div class="flex justify-between items-center mb-4 relative z-10">
                     <span class="text-xs font-bold text-white/80 uppercase tracking-widest">Laba Bersih</span>
@@ -147,7 +147,7 @@ include 'includes/sidebar.php';
             </div>
             
             <!-- TRANSAKSI -->
-            <div class="card animate-pop-in stagger-6 p-6 bg-gradient-to-br from-amber-400 to-orange-500 text-white border-0 shadow-lg shadow-amber-500/20 relative overflow-hidden group hover:-translate-y-2 transition-all duration-300">
+            <div class="card animate-pop-in stagger-6 p-6 bg-gradient-to-br from-amber-400 to-orange-500 text-white border-0 shadow-lg shadow-amber-500/20 relative overflow-hidden group hover:-translate-y-2 transition-all duration-300" data-tooltip="Jumlah total transaksi yang tercatat dalam riwayat terakhir">
                 <div class="absolute -right-10 -bottom-10 w-32 h-32 bg-white/10 rounded-full mix-blend-overlay group-hover:scale-150 transition-transform duration-500 ease-out"></div>
                 <div class="flex justify-between items-center mb-4 relative z-10">
                     <span class="text-xs font-bold text-white/80 uppercase tracking-widest">Transaksi</span>
@@ -160,7 +160,7 @@ include 'includes/sidebar.php';
 
         <!-- Mini Charts -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-            <div class="card animate-pop-in stagger-4 p-5 group">
+            <div class="card animate-pop-in stagger-4 p-5 group" data-tooltip="Grafik tren pendapatan mingguan">
                 <div class="flex justify-between items-center mb-4">
                     <h3 class="text-sm font-bold flex items-center gap-2 text-slate-700 dark:text-slate-200"><i class="ph-fill ph-trend-up text-emerald-500 text-lg group-hover:scale-110 transition-transform"></i> Penjualan</h3>
                 </div>
@@ -169,7 +169,7 @@ include 'includes/sidebar.php';
                 </div>
                 <a href="laporan-penjualan.php" class="text-[11px] text-brand-600 dark:text-brand-400 font-bold flex items-center gap-1 mt-4 hover:gap-2 transition-all">Detail Penjualan <i class="ph-bold ph-arrow-right"></i></a>
             </div>
-            <div class="card animate-pop-in stagger-5 p-5 group">
+            <div class="card animate-pop-in stagger-5 p-5 group" data-tooltip="Grafik arus kas masuk dan keluar">
                 <div class="flex justify-between items-center mb-4">
                     <h3 class="text-sm font-bold flex items-center gap-2 text-slate-700 dark:text-slate-200"><i class="ph-fill ph-money text-blue-500 text-lg group-hover:scale-110 transition-transform"></i> Arus Kas</h3>
                 </div>
@@ -178,7 +178,7 @@ include 'includes/sidebar.php';
                 </div>
                 <a href="arus-kas.php" class="text-[11px] text-brand-600 dark:text-brand-400 font-bold flex items-center gap-1 mt-4 hover:gap-2 transition-all">Detail Arus Kas <i class="ph-bold ph-arrow-right"></i></a>
             </div>
-            <div class="card animate-pop-in stagger-6 p-5 group">
+            <div class="card animate-pop-in stagger-6 p-5 group" data-tooltip="Distribusi produk terlaris">
                 <div class="flex justify-between items-center mb-4">
                     <h3 class="text-sm font-bold flex items-center gap-2 text-slate-700 dark:text-slate-200"><i class="ph-fill ph-package text-amber-500 text-lg group-hover:scale-110 transition-transform"></i> Produk</h3>
                 </div>
@@ -219,10 +219,10 @@ include 'includes/sidebar.php';
                         <p class="text-[10px] text-slate-500 dark:text-slate-400">Data terhubung dengan SmartBank & Marketplace</p>
                     </div>
                     <div class="flex gap-2">
-                        <button id="btnSync" class="btn btn-ghost bg-brand-50 text-brand-600 hover:bg-brand-100 border border-brand-200 btn-sm shadow-sm transition-all flex items-center gap-1">
+                        <button id="btnSync" data-tooltip="Tarik data transaksi terbaru dari SmartBank secara manual" class="btn btn-ghost bg-brand-50 text-brand-600 hover:bg-brand-100 border border-brand-200 btn-sm shadow-sm transition-all flex items-center gap-1">
                             <i class="ph-bold ph-arrows-clockwise"></i> Sinkronisasi Data
                         </button>
-                        <a href="laporan-penjualan.php" class="btn btn-ghost bg-white/50 dark:bg-slate-800/50 hover:bg-white dark:hover:bg-slate-700 border border-white/60 dark:border-slate-600 btn-sm shadow-sm transition-all hover:shadow-md dark:text-slate-200">Lihat Semua</a>
+                        <a href="laporan-penjualan.php" data-tooltip="Buka halaman laporan penjualan lengkap" class="btn btn-ghost bg-white/50 dark:bg-slate-800/50 hover:bg-white dark:hover:bg-slate-700 border border-white/60 dark:border-slate-600 btn-sm shadow-sm transition-all hover:shadow-md dark:text-slate-200">Lihat Semua</a>
                     </div>
                 </div>
                 <div class="overflow-x-auto flex-1">
