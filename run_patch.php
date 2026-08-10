@@ -9,8 +9,6 @@ try {
     $sql = file_get_contents('dokumentasi/database_patch.sql');
     $pdo->exec($sql);
     echo "SUCCESS: Database patch applied successfully!\n";
-    // Self destruct to keep directory clean
-    unlink(__FILE__);
 } catch (Exception $e) {
     echo "ERROR: Failed to apply database patch: " . $e->getMessage() . "\n";
 }

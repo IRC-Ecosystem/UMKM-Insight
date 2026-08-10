@@ -8,3 +8,9 @@ _archive
 Context
 dokumentasi
 *.log
+Archives
+Old HTML Files
+tests
+*.test.php
+simulators/
+insight/fallback/

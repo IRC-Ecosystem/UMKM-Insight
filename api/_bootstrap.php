@@ -53,7 +53,11 @@ function requireMethod($method) {
 
 function requireApiKeyIfConfigured() {
     $expected = getenv('UMKM_API_KEY') ?: '';
-    if ($expected === '') return;
+    if ($expected === '') {
+        apiResponse(false, 'API key belum dikonfigurasi.', null, 503, [
+            'code' => 'API_KEY_NOT_CONFIGURED'
+        ]);
+    }
 
     $provided = $_SERVER['HTTP_X_API_KEY'] ?? '';
     if (!hash_equals($expected, $provided)) {

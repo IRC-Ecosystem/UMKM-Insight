@@ -73,33 +73,6 @@ final class SubscriptionService
             : ['message' => '', 'error' => 'Gagal mencatat permintaan pembayaran.'];
     }
 
-    public function smartbankInstantOtpPayment(int $userId, string $otpCode, string $smartbankPhone): array
-    {
-        if (strlen(trim($otpCode)) < 6) {
-            return ['message' => '', 'error' => 'Kode OTP harus berupa 6 digit angka!'];
-        }
-
-        $this->pdo->beginTransaction();
-        try {
-            // 1. Simpan pembayaran sebagai approved
-            $this->subscriptions->createPayment($userId, 'SMARTBANK_OTP_VERIFIED_' . time(), 'approved');
-
-            // 2. Upgrade user ke premium
-            $stmt = $this->pdo->prepare("UPDATE users SET tier = 'premium', smartbank_id = ?, tier_expiry = DATE_ADD(IFNULL(tier_expiry, NOW()), INTERVAL 30 DAY) WHERE id = ?");
-            $stmt->execute([$smartbankPhone, $userId]);
-
-            // 3. Catat di transaction_cache
-            $stmtTx = $this->pdo->prepare("INSERT INTO transaction_cache (external_id, user_id, source, amount, type, status, description, transaction_date) VALUES (?, ?, 'SmartBank_OTP', 99000.00, 'Income', 'Success', 'Pembayaran Langganan Premium 30 Hari via SmartBank OTP', NOW())");
-            $stmtTx->execute(['SB-SUB-' . time() . '-' . $userId, $userId]);
-
-            $this->pdo->commit();
-            return ['message' => '🎉 Verifikasi OTP SmartBank Berhasil! Pembayaran Rp 99.000 sukses dan akun Anda telah di-upgrade ke Paket PREMIUM.', 'error' => ''];
-        } catch (\Throwable $e) {
-            $this->pdo->rollBack();
-            return ['message' => '', 'error' => 'Terjadi kesalahan sistem saat verifikasi OTP SmartBank: ' . $e->getMessage()];
-        }
-    }
-
     public function adminPage(): array
     {
         return [
@@ -136,4 +109,3 @@ final class SubscriptionService
         }
     }
 }
-
